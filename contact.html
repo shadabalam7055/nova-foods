@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Nova Foods</title>
+    <meta name="description" content="Reach out to Nova Foods for foodstuffs delivery, retail purchases, wholesale inquiries, or package deals. Sourced in Nigeria.">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="32" width="60" height="52" rx="12" fill="#1E5E3A" />
+                    <path d="M32 32C32 20 40 12 50 12C60 12 68 20 68 32" stroke="#1E5E3A" stroke-width="8" stroke-linecap="round" />
+                    <path d="M50 42C50 42 42 50 42 58C42 65 47 67 50 67C53 67 58 65 58 58C58 50 50 42 50 42Z" fill="#F4F7F5" />
+                    <path d="M50 42V67" stroke="#1E5E3A" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <div class="logo-text">
+                    NOVA FOODS
+                    <span>Quality Foods</span>
+                </div>
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop All</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="shop.html" class="icon-btn" aria-label="Search">🔍</a>
+                <a href="cart.html" class="icon-btn" aria-label="Cart">
+                    🛒
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+                <a href="https://wa.me/2349048742369" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem; border-radius: 30px; display: inline-flex;">
+                    Order Now
+                </a>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Get In Touch</h1>
+            <p class="cursive" style="font-size: 1.4rem; color: #E8ECE9;">Shop Nova Foods Today! Eat Better. Live Better.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT CONTAINER -->
+    <!-- LARAVEL BACKEND NOTE:
+         To connect the contact form to Laravel backend:
+         1. Make a contact inquiry form route and controller, e.g. `action="{{ route('contact.send') }}" method="POST"`
+         2. Configure Laravel Mail/SMTP to email form submissions directly to the business mailbox.
+         3. Include CSRF protection: `@csrf`
+    -->
+    <div class="container" style="padding: 64px 24px;">
+        <div class="about-grid" style="grid-template-columns: 0.9fr 1.1fr; align-items: start;">
+            
+            <!-- Left Column: Contact info & Social cards -->
+            <div class="checkout-card" style="border-top: 4px solid var(--accent);">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 24px;">Order Office Details</h3>
+                
+                <ul class="contact-info-list" style="margin-bottom: 32px;">
+                    <li style="color: var(--dark); font-weight: 500;">
+                        <span class="contact-icon" style="font-size: 1.5rem;">📍</span>
+                        <div>
+                            <strong>Main Sourcing Warehouse:</strong>
+                            <p style="font-size: 0.85rem; color: var(--gray-600); font-weight: 400; margin-top: 4px;">Alaba International Market Area / Lagos Mainland Hub, Lagos, Nigeria.</p>
+                        </div>
+                    </li>
+                    
+                    <li style="color: var(--dark); font-weight: 500; margin-top: 24px;">
+                        <span class="contact-icon" style="font-size: 1.5rem;">📞</span>
+                        <div>
+                            <strong>Order Support Hotlines:</strong>
+                            <p style="font-size: 0.9rem; color: var(--gray-600); font-weight: 400; margin-top: 4px;">
+                                Main Line: <a href="tel:09048742369" style="color: var(--primary); font-weight: 600;">09048742369</a>
+                            </p>
+                            <p style="font-size: 0.8rem; color: var(--gray-400); font-weight: 400; margin-top: 2px;">Calls are answered Mon-Sat, 8am to 6pm.</p>
+                        </div>
+                    </li>
+
+                    <li style="color: var(--dark); font-weight: 500; margin-top: 24px;">
+                        <span class="contact-icon" style="font-size: 1.5rem;">✉️</span>
+                        <div>
+                            <strong>Email Address:</strong>
+                            <p style="font-size: 0.9rem; color: var(--gray-600); font-weight: 400; margin-top: 4px;">
+                                <a href="mailto:orders@novafoods.com.ng" style="color: var(--primary);">orders@novafoods.com.ng</a>
+                            </p>
+                        </div>
+                    </li>
+
+                    <li style="color: var(--dark); font-weight: 500; margin-top: 24px;">
+                        <span class="contact-icon" style="font-size: 1.5rem;">📸</span>
+                        <div>
+                            <strong>Instagram Account:</strong>
+                            <p style="font-size: 0.9rem; color: var(--gray-600); font-weight: 400; margin-top: 4px;">
+                                <a href="https://instagram.com/nova.sfood" target="_blank" style="color: var(--primary); font-weight: 600;">@nova.sfood</a>
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- WhatsApp Quick Card -->
+                <div style="background-color: var(--primary-bg); border-radius: var(--radius-sm); padding: 20px; border-left: 4px solid var(--primary-light);">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">💬 Quick Order via WhatsApp</h4>
+                    <p style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 16px; line-height: 1.5;">
+                        Have bulk package requirements or want a quick order check? Shoot us a message directly.
+                    </p>
+                    <a href="https://wa.me/2349048742369" target="_blank" class="btn btn-primary" style="width: 100%; font-size: 0.85rem; padding: 10px;">
+                        Message on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Inquiry Form -->
+            <div class="checkout-card">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 24px;">Send us an Inquiry</h3>
+                
+                <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="contact-name">Full Name *</label>
+                        <input type="text" id="contact-name" class="form-control" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contact-email">Email Address *</label>
+                        <input type="email" id="contact-email" class="form-control" placeholder="yourname@domain.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contact-subject">Subject *</label>
+                        <input type="text" id="contact-subject" class="form-control" placeholder="e.g. Wholesale Rice Inquiries, Custom Package Request" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contact-message">Your Message *</label>
+                        <textarea id="contact-message" class="form-control" placeholder="Describe your request in detail..." style="min-height: 150px;" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px; font-size: 1rem;">
+                        Send Inquiry 📧
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo-wrapper" style="margin-bottom: 16px;">
+                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="32" width="60" height="52" rx="12" fill="#E28743" />
+                        <path d="M32 32C32 20 40 12 50 12C60 12 68 20 68 32" stroke="#E28743" stroke-width="8" stroke-linecap="round" />
+                        <path d="M50 42C50 42 42 50 42 58C42 65 47 67 50 67C53 67 58 65 58 58C58 50 50 42 50 42Z" fill="#1E5E3A" />
+                        <path d="M50 42V67" stroke="#E28743" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span style="font-size: 1.3rem; font-weight: 800; color: white;">NOVA FOODS</span>
+                </div>
+                <p>Quality You Can Trust, Food You Will Love. We specialize in supply of fine African food grains, seafood, flours, and home kitchen condiments.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Product Lines</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html?category=grains-foodstuff">Grains & Foodstuffs</a></li>
+                    <li><a href="shop.html?category=flour-products">Flour Products</a></li>
+                    <li><a href="shop.html?category=dry-food-seafood">Dry Seafood</a></li>
+                    <li><a href="shop.html?category=spices-seasonings">Spices & Seasonings</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Support</h3>
+                <ul class="contact-info-list">
+                    <li><span class="contact-icon">📍</span> Lagos, Nigeria</li>
+                    <li><span class="contact-icon">📞</span> <a href="tel:09048742369" style="color: white;">09048742369</a></li>
+                    <li><span class="contact-icon">✉️</span> <a href="mailto:info@novafoods.com.ng" style="color: white;">info@novafoods.com.ng</a></li>
+                    <li><span class="contact-icon">📸</span> <a href="https://instagram.com/nova.sfood" target="_blank" style="color: white;">@nova.sfood</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Nova Foods. All rights reserved. Sourced and processed in Nigeria.</p>
+            <div class="social-links">
+                <a href="https://instagram.com/nova.sfood" target="_blank" class="social-icon">📸</a>
+                <a href="https://wa.me/2349048742369" target="_blank" class="social-icon">💬</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        // Contact Form Submission Handler
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const subject = document.getElementById('contact-subject').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+            
+            alert(`Thank you, ${name}!\n\nYour message regarding "${subject}" has been successfully logged. We will review it and respond to ${email} within 24 hours.`);
+            
+            document.getElementById('contact-form').reset();
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.querySelector('.nav-menu');
+            if (menu.style.display === 'flex') {
+                menu.style.display = 'none';
+            } else {
+                menu.style.display = 'flex';
+                menu.style.flexDirection = 'column';
+                menu.style.position = 'absolute';
+                menu.style.top = '80px';
+                menu.style.left = '0';
+                menu.style.width = '100%';
+                menu.style.backgroundColor = 'white';
+                menu.style.padding = '20px';
+                menu.style.boxShadow = 'var(--shadow-md)';
+                menu.style.zIndex = '99';
+            }
+        }
+    </script>
+</body>
+</html>

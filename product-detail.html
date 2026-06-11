@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Nova Foods</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="32" width="60" height="52" rx="12" fill="#1E5E3A" />
+                    <path d="M32 32C32 20 40 12 50 12C60 12 68 20 68 32" stroke="#1E5E3A" stroke-width="8" stroke-linecap="round" />
+                    <path d="M50 42C50 42 42 50 42 58C42 65 47 67 50 67C53 67 58 65 58 58C58 50 50 42 50 42Z" fill="#F4F7F5" />
+                    <path d="M50 42V67" stroke="#1E5E3A" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <div class="logo-text">
+                    NOVA FOODS
+                    <span>Quality Foods</span>
+                </div>
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop All</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="shop.html" class="icon-btn" aria-label="Search">🔍</a>
+                <a href="cart.html" class="icon-btn" aria-label="Cart">
+                    🛒
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+                <a href="https://wa.me/2349048742369" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem; border-radius: 30px; display: inline-flex;">
+                    Order Now
+                </a>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRODUCT DETAIL WRAPPER -->
+    <!-- LARAVEL BACKEND NOTE:
+         In Laravel, the controller will fetch the product by slug/ID from the database
+         and pass it directly to this blade view.
+         Example: `<h3>{{ $product->name }}</h3>` or `<h4>₦{{ number_format($product->price) }}</h4>`
+    -->
+    <div class="container" style="min-height: 60vh;">
+        
+        <div id="product-not-found" style="display: none; text-align: center; padding: 80px 24px;">
+            <h2>Product Not Found 🍲</h2>
+            <p style="margin-bottom: 24px; color: var(--gray-600);">The food item you are looking for does not exist or has been moved.</p>
+            <a href="shop.html" class="btn btn-primary">Return to Catalog</a>
+        </div>
+
+        <div class="product-detail-grid" id="product-details-container">
+            <!-- Details dynamically rendered by JS -->
+        </div>
+
+        <!-- RELATED PRODUCTS SECTION -->
+        <section class="products-section" style="border-top: 1px solid var(--gray-200); margin-top: 48px; padding-bottom: 64px;">
+            <div class="section-header" style="margin-bottom: 32px; text-align: left; max-width: 100%;">
+                <span class="cursive">Handpicked For You</span>
+                <h2>Related Products</h2>
+            </div>
+            
+            <!-- LARAVEL NOTE:
+                 Use standard Laravel Blade relation helper:
+                 @foreach($product->category->products()->take(4)->get() as $related)
+                     ...
+                 @endforeach
+            -->
+            <div class="products-grid" id="related-products-container">
+                <!-- Related products loaded dynamically by JS -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo-wrapper" style="margin-bottom: 16px;">
+                    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="32" width="60" height="52" rx="12" fill="#E28743" />
+                        <path d="M32 32C32 20 40 12 50 12C60 12 68 20 68 32" stroke="#E28743" stroke-width="8" stroke-linecap="round" />
+                        <path d="M50 42C50 42 42 50 42 58C42 65 47 67 50 67C53 67 58 65 58 58C58 50 50 42 50 42Z" fill="#1E5E3A" />
+                        <path d="M50 42V67" stroke="#E28743" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span style="font-size: 1.3rem; font-weight: 800; color: white;">NOVA FOODS</span>
+                </div>
+                <p>Quality You Can Trust, Food You Will Love. We specialize in supply of fine African food grains, seafood, flours, and home kitchen condiments.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Product Lines</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html?category=grains-foodstuff">Grains & Foodstuffs</a></li>
+                    <li><a href="shop.html?category=flour-products">Flour Products</a></li>
+                    <li><a href="shop.html?category=dry-food-seafood">Dry Seafood</a></li>
+                    <li><a href="shop.html?category=spices-seasonings">Spices & Seasonings</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Support</h3>
+                <ul class="contact-info-list">
+                    <li><span class="contact-icon">📍</span> Lagos, Nigeria</li>
+                    <li><span class="contact-icon">📞</span> <a href="tel:09048742369" style="color: white;">09048742369</a></li>
+                    <li><span class="contact-icon">✉️</span> <a href="mailto:info@novafoods.com.ng" style="color: white;">info@novafoods.com.ng</a></li>
+                    <li><span class="contact-icon">📸</span> <a href="https://instagram.com/nova.sfood" target="_blank" style="color: white;">@nova.sfood</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Nova Foods. All rights reserved. Sourced and processed in Nigeria.</p>
+            <div class="social-links">
+                <a href="https://instagram.com/nova.sfood" target="_blank" class="social-icon">📸</a>
+                <a href="https://wa.me/2349048742369" target="_blank" class="social-icon">💬</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DATABASE & STATE FILES -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+
+    <!-- PAGE SCRIPT -->
+    <script>
+        let currentProduct = null;
+
+        // Parse query parameter to get product ID
+        function getProductIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // Render Product Details
+        function loadProductDetails() {
+            const productId = getProductIdFromUrl();
+            currentProduct = getProductById(productId);
+
+            const container = document.getElementById('product-details-container');
+            const notFound = document.getElementById('product-not-found');
+
+            if (!currentProduct) {
+                container.style.display = 'none';
+                notFound.style.display = 'block';
+                return;
+            }
+
+            notFound.style.display = 'none';
+            container.style.display = 'grid';
+
+            const categoryData = getCategories()[currentProduct.category];
+            const priceFormatted = formatPrice(currentProduct.price);
+
+            // Set document title
+            document.title = `${currentProduct.name} - Nova Foods`;
+
+            container.innerHTML = `
+                <!-- Left Column: Visual -->
+                <div class="product-detail-visual">
+                    <div class="product-illustration-placeholder" style="font-size: 8rem; min-height: 320px; border-radius: var(--radius-md);">
+                        ${categoryData ? categoryData.icon : '🍲'}
+                    </div>
+                </div>
+
+                <!-- Right Column: Info & Actions -->
+                <div class="product-detail-info">
+                    <span class="product-category-label" style="font-size: 0.9rem; margin-bottom: 8px;">
+                        ${categoryData ? categoryData.name : ''}
+                    </span>
+                    <h2 class="product-detail-title">${currentProduct.name}</h2>
+                    <div class="product-detail-price">${priceFormatted}</div>
+                    
+                    <p class="product-detail-desc">${currentProduct.description}</p>
+                    
+                    <div class="product-detail-meta">
+                        <span class="meta-label">Packaging:</span>
+                        <span class="meta-value">${currentProduct.unit}</span>
+                        
+                        <span class="meta-label">Availability:</span>
+                        <span class="meta-value">In Stock</span>
+
+                        <span class="meta-label">Delivery:</span>
+                        <span class="meta-value">Retail & Wholesale Packages</span>
+                    </div>
+
+                    <div class="add-actions">
+                        <div class="qty-selector">
+                            <button class="qty-btn" onclick="adjustQty(-1)">-</button>
+                            <input type="number" id="detail-qty" class="qty-input" value="1" min="1" onchange="validateQtyInput(this)">
+                            <button class="qty-btn" onclick="adjustQty(1)">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-detail-add" onclick="handleDetailAddToCart()">
+                            Add to Cart 🛒
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            loadRelatedProducts(currentProduct);
+        }
+
+        // Adjust Quantity Selector
+        function adjustQty(amount) {
+            const input = document.getElementById('detail-qty');
+            if (!input) return;
+            let val = parseInt(input.value) || 1;
+            input.value = Math.max(1, val + amount);
+        }
+
+        // Validate Quantity Input
+        function validateQtyInput(input) {
+            let val = parseInt(input.value) || 1;
+            input.value = Math.max(1, val);
+        }
+
+        // Add to Cart from Detail Page
+        function handleDetailAddToCart() {
+            if (!currentProduct) return;
+            const input = document.getElementById('detail-qty');
+            const qty = parseInt(input.value) || 1;
+            addToCart(currentProduct.id, qty);
+        }
+
+        // Load Related Products (same category, excluding current product)
+        function loadRelatedProducts(product) {
+            const container = document.getElementById('related-products-container');
+            if (!container) return;
+
+            let related = getProductsByCategory(product.category)
+                .filter(p => p.id !== product.id)
+                .slice(0, 4);
+
+            if (related.length === 0) {
+                // Fetch other featured products if category is empty
+                related = getFeaturedProducts().filter(p => p.id !== product.id).slice(0, 4);
+            }
+
+            let html = '';
+            related.forEach(item => {
+                const priceFormatted = formatPrice(item.price);
+                const categoryData = getCategories()[item.category];
+
+                html += `
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <div class="product-illustration-placeholder">
+                                ${categoryData ? categoryData.icon : '🍲'}
+                                <span class="label">${item.unit}</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category-label">${categoryData ? categoryData.name : ''}</span>
+                            <h3><a href="product-detail.html?id=${item.id}">${item.name}</a></h3>
+                            <p class="product-desc">${item.description}</p>
+                            <div class="product-footer">
+                                <div class="product-price-wrapper">
+                                    <span class="product-price">${priceFormatted}</span>
+                                    <span class="product-unit">${item.unit}</span>
+                                </div>
+                                <button class="add-to-cart-btn" onclick="addToCart('${item.id}')" aria-label="Add to Cart">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.querySelector('.nav-menu');
+            if (menu.style.display === 'flex') {
+                menu.style.display = 'none';
+            } else {
+                menu.style.display = 'flex';
+                menu.style.flexDirection = 'column';
+                menu.style.position = 'absolute';
+                menu.style.top = '80px';
+                menu.style.left = '0';
+                menu.style.width = '100%';
+                menu.style.backgroundColor = 'white';
+                menu.style.padding = '20px';
+                menu.style.boxShadow = 'var(--shadow-md)';
+                menu.style.zIndex = '99';
+            }
+        }
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProductDetails();
+            // Re-load details if user clicks a related product and query param changes
+            window.addEventListener('popstate', loadProductDetails);
+        });
+    </script>
+</body>
+</html>
